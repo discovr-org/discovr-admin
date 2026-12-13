@@ -1,6 +1,6 @@
 import { requestJson } from "@/shared/utils/catalogApi";
 
-export type HomeSection = { id: string; title: string; layout: "rail" | "stack"; slugs: string[] };
+export type HomeSection = { id: string; title: string; layout: "rail" | "stack" | "vertical"; slugs: string[] };
 
 export const fetchHomeFeed = () => requestJson<{ sections: HomeSection[] | null }>("/v1/catalog/home").then((r) => r.sections ?? []);
 export const saveHomeFeed = (sections: HomeSection[]) =>

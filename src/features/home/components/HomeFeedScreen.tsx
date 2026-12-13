@@ -62,7 +62,7 @@ export function HomeFeedScreen() {
 
   return (
     <div className={styles.screen}>
-      <p className={`t-body-sm ${styles.hint}`}>Sections show top to bottom. A listing shows once: the first section that has it keeps it. A section with one listing shows it full width. Categories add rows by themselves: a live listing that no section here places joins the row of its category (a section named like the category), or gets a row of its own below these.</p>
+      <p className={`t-body-sm ${styles.hint}`}>Sections show top to bottom. A listing shows once: the first section that has it keeps it. A swipe row with one listing shows it as a big card. Vertical cards are tall, one per row on phones, and swipe through up to 5 photos. Categories add rows by themselves: a live listing that no section here places joins the row of its category (a section named like the category), or gets a row of its own below these.</p>
 
       {sections.map((s, i) => (
         <section key={s.id} className={styles.card}>
@@ -73,6 +73,7 @@ export function HomeFeedScreen() {
             <select className={styles.select} aria-label="Layout" value={s.layout} onChange={(e) => edit(i, { layout: e.target.value as HomeSection["layout"] })}>
               <option value="rail">Swipe row</option>
               <option value="stack">Big cards</option>
+              <option value="vertical">Vertical cards</option>
             </select>
             <div className={styles.btns}>
               <button type="button" className={styles.ibtn} aria-label="Move section up" disabled={i === 0} onClick={() => change(move(sections, i, -1))}>
